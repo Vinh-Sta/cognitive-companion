@@ -1,0 +1,14 @@
+.git
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.log
+.env
+.env.*
+HUONG_DAN_DU_AN.md
+*.pdf
+*.tex
+*.bib
+*.ttf
+telemetry.csv

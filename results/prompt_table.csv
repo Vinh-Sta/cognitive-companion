@@ -1,0 +1,5 @@
+Generator,n,compliance_rate,reversal_rate,grounding_rate,question_rate,platitude_rate,mean_words,distinct_2,jaccard_distance,latency_ms,fallback_share
+G0_fixed,200,0.0,0.0,0.0,0.0,1.0,12.0,0.005,0.0,0.0,0.0
+G1_generic_inversion,200,0.0,1.0,0.0,1.0,0.0,15.0,0.005,0.0,0.0,0.0
+G2_template_routed,200,1.0,1.0,1.0,1.0,0.0,21.6,0.079,0.848,0.0,0.0
+G3_llm_routed,200,0.475,0.84,0.975,0.755,0.0,26.7,0.665,0.912,526.7,0.0

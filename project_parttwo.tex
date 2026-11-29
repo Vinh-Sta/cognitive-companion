@@ -1,0 +1,448 @@
+\documentclass[10pt]{article}
+
+\usepackage[margin=0.9in]{geometry}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{font=small,labelfont=bf,skip=2pt}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-1.9ex plus -.4ex minus -.2ex}{0.7ex plus .2ex}{\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-1.5ex plus -.3ex minus -.2ex}{0.4ex plus .2ex}{\normalfont\normalsize\bfseries}}
+\makeatother
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1pt}
+
+\definecolor{codegreen}{rgb}{0,0.45,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.45,0.1,0.55}
+\definecolor{backcolour}{rgb}{0.965,0.965,0.965}
+\lstdefinestyle{algostyle}{
+    backgroundcolor=\color{backcolour}, commentstyle=\color{codegreen},
+    keywordstyle=\color{codepurple}, numberstyle=\tiny\color{codegray},
+    basicstyle=\ttfamily\scriptsize, breaklines=true, captionpos=b,
+    keepspaces=true, numbers=left, numbersep=4pt, showstringspaces=false, tabsize=2
+}
+\lstset{style=algostyle}
+
+\begin{document}
+
+\begin{center}
+    \vspace*{-0.5in}
+    {\large \textbf{TOKYO INTERNATIONAL UNIVERSITY}}\\[0.2cm]
+    {\large \textbf{COURSE: CREATIVE THINKING FOR AI \& IoT INNOVATIONS}}\\[0.15cm]
+    \rule{\textwidth}{0.5pt}\\[0.2cm]
+    {\LARGE \bfseries PROJECT PART II: SMARTWATCH-INTEGRATED\\[0.1cm] COGNITIVE COMPANION}\\[0.12cm]
+    {\large Implementation and Evaluation of a Biometric-to-Inversion Pipeline}\\[0.25cm]
+    \textbf{Authors:} Nguyen Duc Thanh Vinh (23229582) --
+    Nguyen The Hung (23229586) -- Le Huu Khanh Doan (23229022)\\
+    \textbf{Instructor:} Prof. Parag Kulkarni \quad \textbf{Date:} November 22, 2026\\
+    \rule{\textwidth}{0.5pt}
+\end{center}
+
+\section{Problem Statement and Motivation}
+Knowledge work fails in a specific way: not from a lack of effort but from \emph{mental fixation}
+--- re-reading the same paragraph, re-running the same failing test, unable to leave a conceptual
+rut. A wrist device already senses that state (heart rate rises, HRV drops, electrodermal activity
+becomes bursty, movement stops), yet consumer systems only \emph{report} it afterwards, and generic
+``stand up and stretch'' reminders arrive at arbitrary times. Part I proposed the opposite: use the
+physiological signal to trigger a deliberate conceptual inversion on the wrist.
+
+Part II asks three questions. \textbf{RQ1:} does a personalised, robust, multivariate score detect
+fixation more reliably than the two alerts a wearable ships with (a static high-HR alarm and a
+fixed-interval timer)? \textbf{RQ2:} can a state-conditioned generator produce prompts that are
+grounded, structurally inverted and diverse rather than platitudes? \textbf{RQ3:} what does the loop
+cost in false alarms and interruptions per hour, and can it run on a wrist?
+
+\section{Creativity Idea and Its Mapping to the Algorithm}
+The creativity position of Part I is unchanged: \emph{transformational} creativity in Boden's sense
+--- changing the conceptual space rather than searching harder inside it \cite{boden2004} ---
+operationalised through De Bono's operators of inversion and restructuring \cite{debono1970}. What
+is new is that the idea is compiled into six executable operators and a routing rule.
+Table~\ref{tab:creativity} is the core design artefact: each row maps a creativity move to a prompt
+operator and to the bodily state that selects it.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Creativity moves compiled into operators and state-conditioned routing.}
+\label{tab:creativity}
+\begin{tabular}{@{}p{4.3cm}p{3.2cm}p{6.9cm}@{}}
+\toprule
+\textbf{Creativity move} & \textbf{Operator} & \textbf{Selected when} \\
+\midrule
+Design the failure, then invert it & \texttt{reverse\_goal} & sustained cardiovascular arousal ($z^{+}_{HR}$ dominant) \\
+Argue the opposite of an unexamined assumption & \texttt{negate\_assumption} & arousal, or electrodermal tension bursts \\
+Start from the finished artefact, walk backwards & \texttt{reverse\_timeline} & parasympathetic withdrawal (HRV below baseline) \\
+Make the constraint mandatory instead of annoying & \texttt{invert\_constraint} & HRV withdrawal, or a sustained load plateau \\
+Solve it for someone who rejects it & \texttt{reverse\_stakeholder} & electrodermal bursts, arousal \\
+Subtract one element instead of adding & \texttt{subtract} & load plateau, HRV withdrawal \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The claim is that the creative act lives in the \emph{mapping} from a bodily state to a conceptual
+operation, not in the fluency of a language model. Arousal calls for a goal inversion; depletion
+calls for a scope reduction; tension calls for a change of perspective. The model only realises the
+chosen move in words.
+
+\section{Dataset}
+\paragraph{Why simulated.} No public dataset labels \emph{cognitive fixation}. WESAD
+\cite{wesad2018}, the standard multimodal stress corpus, labels affect and stress in a laboratory
+protocol; it has no mental blocks during real tasks and no episode onsets. Building the dataset was
+therefore part of the work: a generative simulator with a known latent state, so that detection can
+be scored against ground truth and confounds can be injected deliberately.
+
+\paragraph{Generative model.} Each user has a personal baseline (resting HR 60--80 bpm, RMSSD
+32--58 ms, EDA 3.5--7.5 $\mu$S), a reactivity gain and a slow fatigue drift. A session is a sequence
+of latent states sampled at $\Delta t=5$\,s: \emph{flow} $\rightarrow$ \emph{load} (2--3 min ramp)
+$\rightarrow$ \emph{fixation} (3--7 min) $\rightarrow$ \emph{recovery}, with relaxed \emph{calm}
+pauses and walking \emph{active} blocks inserted. HR receives a state effect, AR(1) noise and motion artefacts; HRV is
+suppressed multiplicatively; EDA gets phasic bursts; activity drops to near zero. Two confounds
+are intentional:
+\emph{calm} lowers HR \emph{below} baseline (a trap for absolute-deviation detectors) and
+\emph{active} raises HR and lowers HRV with \emph{no} mental block (a trap for any HR-only
+detector). Table~\ref{tab:states} shows the trap is real: mean HR during fixation (83.6) and during
+walking (84.1) are indistinguishable.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Dataset summary (10 users, 40 sessions, 27{,}779 samples, 38.5 h, 106 episodes) and
+per-state physiology (means).}
+\label{tab:states}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{State} & \textbf{HR (bpm)} & \textbf{RMSSD (ms)} & \textbf{EDA ($\mu$S)} & \textbf{Activity} & \textbf{Samples} \\
+\midrule
+flow      & 69.8 & 46.9 & 6.0 & 25.0 & 11{,}360 \\
+load      & 73.1 & 43.2 & 6.4 & 23.0 & 3{,}339 \\
+fixation  & 83.6 & 27.5 & 8.2 & 7.0  & 6{,}429 \\
+recovery  & 78.7 & 39.3 & 7.2 & 15.9 & 2{,}838 \\
+calm      & 63.1 & 67.2 & 5.7 & 4.6  & 1{,}306 \\
+active    & 84.1 & 35.3 & 8.9 & 65.9 & 2{,}507 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Episodes last 5.05 min on average (2.65 per session). The ground-truth \emph{vulnerability window}
+runs from the start of the load ramp to the end of fixation: a trigger inside it is a true positive,
+and one during the ramp is an \emph{early} detection, which is the desired behaviour. The first
+three minutes of recovery form a grace zone (neither hit nor false alarm). The last two sessions of
+each user are held out; sessions 0--1 are used only for calibration.
+
+\section{Implementation}
+The project is a Python package (\texttt{cognitive\_companion/}) plus a Streamlit application, all
+local. Figure~\ref{fig:arch} shows the loop: the \emph{simulator} emits a session; the
+\emph{detector} maintains robust rolling statistics and the Cognitive Deviation Score (CDS); a
+\emph{motion gate}, threshold hysteresis and a refractory cooldown decide whether to intervene; the
+\emph{router} picks an operator from the dominant channel; and the \emph{generator} realises it with
+a local model or the deterministic template. Cooldown and the updated baseline close the loop.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.94\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.5cm and 0.55cm, font=\sffamily\scriptsize,
+    box/.style={rectangle, draw=blue!70!black, fill=blue!5, rounded corners=3pt, thick, align=center, inner sep=3pt, minimum height=0.8cm},
+    proc/.style={rectangle, draw=green!55!black, fill=green!5, rounded corners=3pt, thick, align=center, inner sep=3pt, minimum height=0.8cm},
+    db/.style={cylinder, cylinder end fill=orange!20, cylinder body fill=orange!10, draw=orange!80!black, shape border rotate=90, aspect=0.24, thick, align=center, inner sep=2pt, minimum height=0.9cm, minimum width=1.4cm},
+    arr/.style={-Stealth, thick, draw=gray!70}
+]
+    \node[box] (sense) {Wrist sensors\\HR · HRV · EDA · motion};
+    \node[proc, right=of sense] (base) {Robust baseline\\median / 1.4826·MAD};
+    \node[proc, right=of base] (cds) {CDS $D(t)$\\fusion + persistence};
+    \node[proc, right=of cds] (gate) {Motion gate\\hysteresis + cooldown};
+    \node[proc, right=of gate] (route) {Operator router\\dominant channel};
+    \node[box, below=1.0cm of route] (gen) {Generator\\template or local LLM};
+    \node[box, left=1.1cm of gen] (wrist) {Wrist prompt\\+ rubric};
+    \node[db, left=1.1cm of wrist] (store) {Baseline \&\\prompt store};
+    \draw[arr] (sense) -- (base);
+    \draw[arr] (base) -- (cds);
+    \draw[arr] (cds) -- (gate);
+    \draw[arr] (gate) -- node[above, font=\tiny]{trigger} (route);
+    \draw[arr] (route) -- (gen);
+    \draw[arr] (gen) -- (wrist);
+    \draw[arr] (wrist) -- (store);
+    \draw[arr] (store) -- (base);
+\end{tikzpicture}%
+}
+\caption{Closed-loop architecture. Everything runs on the paired local device; no raw sensor trace
+leaves it.}
+\label{fig:arch}
+\end{figure}
+
+\textbf{Local LLM and fallback.} The generator speaks the Ollama HTTP API
+(\texttt{POST /api/generate}, temperature 0.8, at most 90 new tokens, 20\,s timeout). The model is
+read from \texttt{LLM\_MODEL} (default \texttt{llama3.2}) and the endpoint from
+\texttt{OLLAMA\_BASE\_URL}. If the model is unreachable the app degrades to the routed template, so
+a demo never depends on the model being warm. Only the short task phrase and the signal label enter
+the prompt --- never the sensor trace.
+
+\textbf{Streamlit demo.} \emph{Live monitor} replays a session with a scrubbable cursor and
+auto-play (HR, baseline, CDS, episodes, intervention card); \emph{Experiment} reruns the held-out
+comparison and prompt benchmark; \emph{Prompt lab} generates one intervention for a typed task and
+shows its rubric checks. \textbf{Cost.} The detector processes a 5-second sample in $0.017$\,ms on a
+laptop CPU (12.2\,ms for a 734-sample session), roughly $3\times10^{5}$ times faster than real time;
+only the LLM call has user-visible latency, and it is bounded by the timeout.
+
+\section{Algorithm and Model Design}
+\paragraph{Robust baseline.} For each channel $x\in\{\mathrm{HR},\mathrm{RMSSD},\mathrm{EDA}\}$ we
+keep a 15-minute rolling median and a scaled median absolute deviation,
+\begin{equation}
+m_x(t)=\operatorname*{median}_{t-W\le k\le t} x_k, \qquad
+s_x(t)=1.4826\cdot\operatorname*{median}_{k}\bigl|x_k-m_x(t)\bigr|,
+\end{equation}
+with $W=15$\,min and per-channel floors. EDA is smoothed with a 60-second median first, because
+phasic bursts make the scale estimator heavy-tailed otherwise.
+
+\paragraph{Cognitive Deviation Score.} Deviations are \emph{signed}, because direction carries the
+meaning: arousal is HR up, depletion is HRV down. Components are capped at 4 so one channel cannot
+dominate a single sample, and a persistence term rejects isolated spikes:
+\begin{equation}
+D(t)=0.50\,z^{+}_{HR}+0.25\,z^{+}_{HRV}+0.15\,z^{+}_{EDA}+0.10\,\overline{z^{+}_{HR}}^{\,[t-180,t]},
+\end{equation}
+with $z^{+}=\min\{4,\max(0,(x-m_x)/s_x)\}$ and the sign reversed for HRV. The weights were fixed a
+priori (HR is the most reliable wrist channel, EDA the noisiest), not tuned on the test split.
+
+\paragraph{Gating, hysteresis, cooldown.} If the 60-second mean activity exceeds 40, the sample is
+\emph{unreliable} rather than negative: $D(t)$ is set to zero. This is signal-quality gating, the
+standard practice for wrist PPG during motion. A trigger needs $D\ge\tau_{hi}$ while the detector
+is armed; it re-arms only when $D<\tau_{lo}$, and a cooldown $T_c=8$\,min prevents repeated prompts
+for the same episode (Algorithm~1). Algorithm~2 then maps the dominant channel to an operator and
+realises it; the routing table is Table~\ref{tab:creativity}.
+
+\begin{lstlisting}[language=Python, caption={Algorithm 1: streaming CDS with motion gate, hysteresis and cooldown.}]
+def stream(series, tau_hi, tau_lo, Tc):
+    armed, last = True, -inf
+    for t in ticks(series, dt=5):
+        m, s = rolling_median_mad(series, t, W=900)
+        z_hr  = clip_up(series.hr[t], m.hr, s.hr, 4)
+        z_hrv = clip_up(m.hrv - series.hrv[t], s.hrv, 4)    # HRV drop
+        z_eda = clip_up(series.eda[t], m.eda, s.eda, 4)
+        p     = mean(z_hr[t-180 : t])
+        D = .50*z_hr + .25*z_hrv + .15*z_eda + .10*p
+        if smooth_activity(t, 60) > 40: D = 0.0             # motion gate
+        if armed and D >= tau_hi and t - last >= Tc:
+            emit(t, D, dominant(z_hr, z_hrv, z_eda))
+            armed, last = False, t
+        elif D < tau_lo:
+            armed = True
+\end{lstlisting}
+
+\paragraph{What changed relative to Part I.} Five modifications, each testable: (i) the absolute
+deviation $|H_t-\bar H|/\sigma$ became \emph{signed}, because a calm dip is not a fixation; (ii) the
+static daily mean/variance became a \emph{robust rolling} estimate, because wrist baselines drift;
+(iii) HR alone became a \emph{fusion} of HR, HRV and EDA; (iv) a \emph{persistence} term and an
+\emph{activity gate} remove motion artefacts; (v) the single threshold became \emph{hysteresis plus
+cooldown}. The ablation ladder A1--A4 in Table~\ref{tab:detect} isolates their contributions, and
+Figure~\ref{fig:timeline} shows one held-out session end to end.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.76\textwidth]{results/figs/fig_timeline.pdf}
+\caption{One held-out session. Top: HR with the robust baseline, labelled episodes (orange) and
+interventions (red). Middle: CDS with $\tau_{hi}$ and $\tau_{lo}$; green regions are motion-gated.
+Bottom: activity. A walking block at 10--17 min raises HR to 93 bpm and is correctly gated; the
+first prompt fires 1.8 min before the block, during the load ramp.}
+\label{fig:timeline}
+\end{figure}
+
+\section{Baselines and Their Implementation}
+\textbf{Detection.} B1 is the alert a consumer watch ships: HR $\ge100$\,bpm with a 10-minute
+cooldown. B2 is the conventional productivity timer: a prompt every 15 minutes, no sensing. A0 is
+the Part-I algorithm: $|HR-\mu|/\sigma$ against a static baseline estimated from the first ten
+minutes of the session, 10-minute cooldown. A1--A4 are the ablation steps of the proposed method,
+from the robust signed univariate score to the full pipeline.
+
+\textbf{Prompts.} G0 is the fixed reminder (``Time for a short break\ldots''). G1 is a generic
+inversion (``What if the opposite were true?''), i.e.\ reverse thinking without routing or
+grounding. G2 is the routed and grounded template; G3 is the same routing realised by the local LLM.
+
+\textbf{Protocol.} For every adaptive method, $\tau$ is selected on calibration sessions only,
+maximising episode-level F1 under an alert budget of at most 4 false alarms per hour, with a
+parsimony rule that takes the largest $\tau$ within 0.01 F1 of the optimum. Reported numbers come
+from 20 held-out sessions (50 episodes, 18.56 h). Precision, recall and F1 are pooled episode-level
+metrics; 95\% intervals come from 1000 bootstrap resamples of sessions. Lead time is signed
+(positive = the prompt arrived before the subjective block). Formally, with $E$ the labelled
+episodes, $\mathcal{T}$ the emitted triggers and $W_e=[a_e,b_e]$ the vulnerability window of
+episode $e$,
+\begin{equation}
+P=\frac{\bigl|\{t\in\mathcal{T}:\exists e,\ t\in W_e\}\bigr|}{|\mathcal{T}|},\qquad
+R=\frac{\bigl|\{e\in E:\exists t\in\mathcal{T},\ t\in W_e\}\bigr|}{|E|},\qquad
+F_1=\frac{2PR}{P+R},
+\end{equation}
+and the false-alarm rate counts triggers outside every window, divided by the non-episode hours
+(grace zones excluded).
+
+\section{Comparison with Baselines}
+\begin{table}[H]
+\centering
+\small
+\caption{Held-out detection results (20 sessions, 50 episodes, 18.56 h). CI is a 95\%
+session-level bootstrap interval for F1. Lead is median seconds relative to fixation onset
+(negative = late). Int/h is interventions per hour.}
+\label{tab:detect}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\textbf{Method} & $\tau$ & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{95\% CI} & \textbf{FPR/h} & \textbf{Lead (s)} & \textbf{Int/h} \\
+\midrule
+B1 static HR $\ge100$ & -- & 0.579 & 0.220 & 0.319 & 0.18--0.45 & 0.82 & $-115$ & 1.1 \\
+B2 fixed 15-min timer & -- & 0.375 & 0.420 & 0.396 & 0.25--0.53 & 3.57 & $-175$ & 3.8 \\
+A0 Part-I $|z|$, static & 4.0 & 0.621 & 0.720 & 0.667 & 0.57--0.76 & 2.24 & $-32$ & 3.6 \\
+\midrule
+A1 signed $z$, robust & 1.0 & 0.578 & 0.740 & 0.649 & 0.56--0.74 & 2.75 & $-40$ & 3.6 \\
+A2 $+$ HRV/EDA fusion & 0.9 & 0.620 & 0.880 & 0.727 & 0.64--0.82 & 2.75 & $-55$ & 4.0 \\
+A3 $+$ motion gate & 0.9 & 0.807 & 0.920 & 0.860 & 0.76--0.94 & 1.12 & $-20$ & 3.3 \\
+\textbf{A4 full (ours)} & 1.0 & \textbf{0.868} & \textbf{0.920} & \textbf{0.893} & 0.82--0.95 & \textbf{0.71} & $-17$ & 3.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.84\textwidth]{results/figs/fig_detection.pdf}
+\caption{(a) Episode-level F1 with 95\% bootstrap intervals. (b) False alarms per non-episode hour.
+A4 is the only adaptive method below one false alarm per hour while detecting 92\% of episodes.}
+\label{fig:detect}
+\end{figure}
+
+The static alarm (B1) is precise when it fires but misses 78\% of blocks: its 100-bpm rule is
+calibrated to a population, whereas fixation is a \emph{personal} $+14$\,bpm deviation on a 70-bpm
+baseline. The timer (B2) fails the other way: 62.5\% of its 3.8 interventions per hour land outside
+an episode. The Part-I detector (A0) reaches 0.72 recall but pays 2.24 false alarms per hour, mostly
+on calm dips that an absolute $|z|$ cannot separate from arousal. Fusion (A2) lifts recall to 0.88;
+the motion gate (A3) is the largest single improvement ($+0.13$ F1, FPR halved); persistence and
+hysteresis (A4) add $+0.03$ F1 and 37\% fewer false alarms. The median prompt arrives 17\,s after
+onset; only 22\% are pre-emptive (during the load ramp), the regime where the user can still change
+direction. A threshold sweep confirms the operating point: at $\tau=1.4$ A4 still
+reaches 0.79 F1 at 0.39 false alarms per hour; at 1.8 it drops to 0.54, so $\tau$ must be calibrated
+per method.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Prompt quality over 200 prompts per generator (10 tasks $\times$ 4 signal types
+$\times$ 5 seeds). ``Compliant'' requires all four rubric checks. G3 was measured with
+\texttt{llama3.2} served by Ollama on the author's machine (mean 527\,ms, no fallbacks).}
+\label{tab:prompts}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Generator} & \textbf{Compliant} & \textbf{Grounded} & \textbf{Ends ?} & \textbf{No platitude} & \textbf{Diversity} & \textbf{Words} \\
+\midrule
+G0 fixed reminder & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 12.0 \\
+G1 generic inversion & 0.00 & 0.00 & 1.00 & 1.00 & 0.00 & 15.0 \\
+G2 routed $+$ grounded (ours) & 1.00 & 1.00 & 1.00 & 1.00 & 0.85 & 21.6 \\
+G3 routed $+$ llama3.2 & 0.475 & 0.975 & 0.755 & 1.00 & 0.91 & 26.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The rubric is deliberately mechanical: a prompt is compliant only if it names a reversal, contains a
+concrete action, mentions a word from the task and ends with a question. G2 passes 200/200 and is
+diverse (0.85 Jaccard distance); G0 and G1 pass none. The local model changes the trade-off rather
+than dominating it. G3 grounds itself on 97.5\% of prompts and is far more diverse (0.912 Jaccard
+distance, distinct-2 0.665 vs 0.079), but passes all four checks only 47.5\% of the time: it drops
+the closing question in 24.5\% of cases and the reversal cue in 16\%, and writes 26.7 words instead
+of 21.6. Structure and diversity come from different components.
+
+\section{Highlights of My Own Contribution}
+\begin{itemize}
+    \item \textbf{Dataset and protocol:} a configurable simulator with labelled vulnerability
+    windows and two deliberate confounds (calm dips, walking), a calibration/holdout split, and an
+    episode-level matching rule with a grace zone.
+    \item \textbf{Algorithm:} five concrete modifications to the Part-I score, each isolated in the
+    A1--A4 ablation ladder.
+    \item \textbf{Creativity engineering:} the six-operator library and the routing rule that turn
+    ``reverse thinking'' into an executable, auditable component.
+    \item \textbf{Evaluation of generated creativity:} an automatic rubric (reversal, action,
+    grounding, question), a platitude detector and a diversity measure, plus a Streamlit demo that
+    reproduces every table and figure in this report.
+\end{itemize}
+
+\section{New Findings}
+\paragraph{1. The motion confound, not baseline drift, dominates the error.} Fixation and walking
+have identical mean HR (83.6 vs 84.1 bpm, Table~\ref{tab:states}). The activity gate
+(A2$\rightarrow$A3) raises F1 from 0.727 to 0.860 and halves false alarms (2.75 to 1.12 per hour);
+a robust baseline instead of a static one (A0$\rightarrow$A1) changes nothing (0.667 vs 0.649,
+overlapping intervals). Baseline engineering pays only after the confound is removed.
+
+\paragraph{2. More sensitive is not more useful.} A1 reaches 0.74 recall at 2.75 false alarms per
+hour; A4 reaches 0.92 at 0.71. The pair (F1, interruptions per hour) is the right comparison for a
+wearable: A2 and A4 differ by 0.17 F1 but by a factor of four in false alarms.
+
+\paragraph{3. Adaptive baselines have a window-size failure mode.} At the a-priori 15-minute window
+A4 reaches F1 0.893; 5 min chases noise (0.600, 2.75 false alarms per hour) and 60 min absorbs the
+event it should detect (0.862, 1.22). The sweet spot is 2--3 times the episode duration, a rule of
+thumb that should transfer to real recordings.
+
+\paragraph{4. Structure and diversity come from different components.} The routed template is 100\%
+compliant but lexically narrow (distinct-2 0.079); \texttt{llama3.2} is five to eight times more
+diverse on distinct-2 (0.665 vs 0.079) but complies only 47.5\% of the time and costs 527\,ms per
+prompt. Neither alone is
+the answer: the right architecture is a template scaffold with model variation inside it, or
+best-of-$n$ generation filtered by the rubric (Table~\ref{tab:prompts}).
+
+\section{Conclusion}
+We built and evaluated a closed-loop cognitive companion: wrist telemetry becomes a personalised,
+robust deviation score, gated for motion and converted into a state-conditioned inversion prompt
+generated locally. On a 38.5-hour simulated corpus the full pipeline reaches 0.893 episode-level F1
+at 0.71 false alarms and 3.1 prompts per hour, against 0.319 for a static HR alarm and 0.396 for a
+fixed timer. The routed template complies with the rubric on 200/200 prompts, while the local model
+raises lexical diversity eightfold but complies only half the time --- the two components are complementary,
+not substitutes.
+
+The lesson for AI and human creativity is that a creative intervention is a \emph{state-dependent
+act}, not a generation task. The system does not need to be more fluent; it needs to know \emph{when}
+a person is stuck and \emph{which conceptual operation} that state calls for. Modelling the mapping
+explicitly makes creativity auditable (timing, grounding and compliance are measurable), keeps the
+human in control, and keeps the intimate signal local --- a step toward AI that treats creativity as
+a property of a person in a context rather than of a text.
+
+\section{Possible Extensions}
+Real recordings (Empatica E4, WESAD-style protocols with self-reported onsets); a within-subject
+study of ideation fluency (Alternate Uses, Remote Associates) against G0 and G1; Vietnamese prompts
+and a 1--3B quantised on-device model under the same rubric; rubric-filtered decoding or best-of-$n$
+to keep the model's diversity while enforcing structure; joint flow/load/fixation/stress
+classification with an explanation of which channel drove the prompt; and a fairness analysis of
+cold start, age and arrhythmia, since HRV and EDA baselines differ across populations.
+
+\section{Future Implementation}
+\textbf{Not yet implemented:} real sensor ingestion (BLE or CSV replay) --- two weeks, because the
+detector already consumes a data frame; a hybrid generator that keeps the template's structural
+constraints and uses the model only for variation, filtered by the rubric (best-of-$n$), which
+should combine 100\% compliance with G3's diversity; a small ($n=12$) creativity study;
+longitudinal adaptation with change-point detection, so a stressful week does not silently raise the
+trigger threshold; and an on-device build (ONNX/TFLite detector, quantised generator). The first
+buys external validity, the second closes the compliance/diversity gap measured in
+Table~\ref{tab:prompts}, the study tests whether creative output changes, and the last two make the
+system wearable for weeks.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{boden2004} M.~A. Boden, \emph{The Creative Mind: Myths and Mechanisms}, 2nd ed.
+Routledge, 2004.
+\bibitem{debono1970} E.~De Bono, \emph{Lateral Thinking: Creativity Step by Step}. Harper \& Row,
+1970.
+\bibitem{sweller1988} J.~Sweller, ``Cognitive load during problem solving: Effects on learning,''
+\emph{Cognitive Science}, vol.~12, no.~2, pp.~257--285, 1988.
+\bibitem{csik1990} M.~Csikszentmihalyi, \emph{Flow: The Psychology of Optimal Experience}.
+Harper \& Row, 1990.
+\bibitem{wesad2018} P.~Schmidt, A.~Reiss, R.~Duerichen, C.~Marberger, and K.~Van Laerhoven,
+``Introducing WESAD, a multimodal dataset for wearable stress and affect detection,'' in
+\emph{Proc. ICMI}, 2018, pp.~400--408.
+\bibitem{boden2009} M.~A. Boden, ``Computer models of creativity,'' \emph{AI Magazine}, vol.~30,
+no.~3, pp.~23--34, 2009.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,298 @@
+{
+  "G0_fixed": [
+    {
+      "text": "Time for a short break. Stretch, breathe, and come back to it.",
+      "operator": "none",
+      "dominant": "none",
+      "reversal": false,
+      "concrete": false,
+      "question": false,
+      "grounded": false,
+      "compliant": false,
+      "words": 12,
+      "platitude": true
+    },
+    {
+      "text": "Time for a short break. Stretch, breathe, and come back to it.",
+      "operator": "none",
+      "dominant": "none",
+      "reversal": false,
+      "concrete": false,
+      "question": false,
+      "grounded": false,
+      "compliant": false,
+      "words": 12,
+      "platitude": true
+    },
+    {
+      "text": "Time for a short break. Stretch, breathe, and come back to it.",
+      "operator": "none",
+      "dominant": "none",
+      "reversal": false,
+      "concrete": false,
+      "question": false,
+      "grounded": false,
+      "compliant": false,
+      "words": 12,
+      "platitude": true
+    },
+    {
+      "text": "Time for a short break. Stretch, breathe, and come back to it.",
+      "operator": "none",
+      "dominant": "none",
+      "reversal": false,
+      "concrete": false,
+      "question": false,
+      "grounded": false,
+      "compliant": false,
+      "words": 12,
+      "platitude": true
+    },
+    {
+      "text": "Time for a short break. Stretch, breathe, and come back to it.",
+      "operator": "none",
+      "dominant": "none",
+      "reversal": false,
+      "concrete": false,
+      "question": false,
+      "grounded": false,
+      "compliant": false,
+      "words": 12,
+      "platitude": true
+    },
+    {
+      "text": "Time for a short break. Stretch, breathe, and come back to it.",
+      "operator": "none",
+      "dominant": "none",
+      "reversal": false,
+      "concrete": false,
+      "question": false,
+      "grounded": false,
+      "compliant": false,
+      "words": 12,
+      "platitude": true
+    }
+  ],
+  "G1_generic_inversion": [
+    {
+      "text": "Try looking at it from the exact opposite angle. What if the opposite were true?",
+      "operator": "generic",
+      "dominant": "none",
+      "reversal": true,
+      "concrete": true,
+      "question": true,
+      "grounded": false,
+      "compliant": false,
+      "words": 15,
+      "platitude": false
+    },
+    {
+      "text": "Try looking at it from the exact opposite angle. What if the opposite were true?",
+      "operator": "generic",
+      "dominant": "none",
+      "reversal": true,
+      "concrete": true,
+      "question": true,
+      "grounded": false,
+      "compliant": false,
+      "words": 15,
+      "platitude": false
+    },
+    {
+      "text": "Try looking at it from the exact opposite angle. What if the opposite were true?",
+      "operator": "generic",
+      "dominant": "none",
+      "reversal": true,
+      "concrete": true,
+      "question": true,
+      "grounded": false,
+      "compliant": false,
+      "words": 15,
+      "platitude": false
+    },
+    {
+      "text": "Try looking at it from the exact opposite angle. What if the opposite were true?",
+      "operator": "generic",
+      "dominant": "none",
+      "reversal": true,
+      "concrete": true,
+      "question": true,
+      "grounded": false,
+      "compliant": false,
+      "words": 15,
+      "platitude": false
+    },
+    {
+      "text": "Try looking at it from the exact opposite angle. What if the opposite were true?",
+      "operator": "generic",
+      "dominant": "none",
+      "reversal": true,
+      "concrete": true,
+      "question": true,
+      "grounded": false,
+      "compliant": false,
+      "words": 15,
+      "platitude": false
+    },
+    {
+      "text": "Try looking at it from the exact opposite angle. What if the opposite were true?",
+      "operator": "generic",
+      "dominant": "none",
+      "reversal": true,
+      "concrete": true,
+      "question": true,
+      "grounded": false,
+      "compliant": false,
+      "words": 15,
+      "platitude": false
+    }
+  ],
+  "G2_template_routed": [
+    {
+      "text": "If the goal of the discussion section of my thesis were the exact opposite, what would your first move be?",
+      "operator": "reverse_goal",
+      "dominant": "hr",
+      "reversal": true,
+      "concrete": true,
+      "question": true,
+      "grounded": true,
+      "compliant": true,
+      "words": 20,
+      "platitude": false
+    },
+    {
+      "text": "Assume the opposite of what the discussion section of my thesis takes for granted. Which new option appears?",
+      "operator": "negate_assumption",
+      "dominant": "hr",
+      "reversal": true,
+      "concrete": true,
+      "question": true,
+      "grounded": true,
+      "compliant": true,
+      "words": 18,
+      "platitude": false
+    },
+    {
+      "text": "Describe how you would make the discussion section of my thesis fail as fast as possible. Which single cause would you remove first?",
+      "operator": "reverse_goal",
+      "dominant": "hr",
+      "reversal": true,
+      "concrete": true,
+      "question": true,
+      "grounded": true,
+      "compliant": true,
+      "words": 23,
+      "platitude": false
+    },
+    {
+      "text": "Redo the discussion section of my thesis for someone who dislikes it. What is the smallest change that wins them over?",
+      "operator": "reverse_stakeholder",
+      "dominant": "hr",
+      "reversal": true,
+      "concrete": true,
+      "question": true,
+      "grounded": true,
+      "compliant": true,
+      "words": 21,
+      "platitude": false
+    },
+    {
+      "text": "Describe the discussion section of my thesis to a person who thinks the idea is pointless. Which sentence changes their mind?",
+      "operator": "reverse_stakeholder",
+      "dominant": "hr",
+      "reversal": true,
+      "concrete": true,
+      "question": true,
+      "grounded": true,
+      "compliant": true,
+      "words": 21,
+      "platitude": false
+    },
+    {
+      "text": "Remove one element from the discussion section of my thesis instead of adding anything. Which removal makes the rest work better?",
+      "operator": "subtract",
+      "dominant": "hrv",
+      "reversal": true,
+      "concrete": true,
+      "question": true,
+      "grounded": true,
+      "compliant": true,
+      "words": 21,
+      "platitude": false
+    }
+  ],
+  "G3_llm_routed": [
+    {
+      "text": "What if you were unable to discuss your thesis in front of an audience and had to present flawed arguments, forcing you to revise and rework from a weaker position?",
+      "operator": "reverse_goal",
+      "dominant": "hr",
+      "reversal": false,
+      "concrete": true,
+      "question": true,
+      "grounded": true,
+      "compliant": false,
+      "words": 30,
+      "platitude": false
+    },
+    {
+      "text": "Negate the assumption that your discussion section must comprehensively resolve all inconsistencies in your argument, instead consider whether an incomplete resolution could be a necessary and valid aspect of its critical function.",
+      "operator": "negate_assumption",
+      "dominant": "hr",
+      "reversal": true,
+      "concrete": false,
+      "question": false,
+      "grounded": true,
+      "compliant": false,
+      "words": 32,
+      "platitude": false
+    },
+    {
+      "text": "Design a thesis discussion section that fails to engage readers, where 90% of participants nod off within 5 minutes, and the most popular answer is a generic \"the research supports [blank] statement\".",
+      "operator": "reverse_goal",
+      "dominant": "hr",
+      "reversal": true,
+      "concrete": true,
+      "question": false,
+      "grounded": true,
+      "compliant": false,
+      "words": 32,
+      "platitude": false
+    },
+    {
+      "text": "Reverse the stance that the discussion section is solely about presenting one's own research findings, and instead assume you're presenting others' work \u2013 what implications would this shift have on your argument?",
+      "operator": "reverse_stakeholder",
+      "dominant": "hr",
+      "reversal": true,
+      "concrete": true,
+      "question": true,
+      "grounded": true,
+      "compliant": true,
+      "words": 32,
+      "platitude": false
+    },
+    {
+      "text": "What is the discussion section of my thesis assuming all its components and arguments are actively opposed by each reader?",
+      "operator": "reverse_stakeholder",
+      "dominant": "hr",
+      "reversal": true,
+      "concrete": true,
+      "question": true,
+      "grounded": true,
+      "compliant": true,
+      "words": 20,
+      "platitude": false
+    },
+    {
+      "text": "Subtract your initial discussion outline from your proposed discussion structure to reveal the gaps where your arguments are weakest, what assumptions need reevaluation, and which evidence must be revised.",
+      "operator": "subtract",
+      "dominant": "hrv",
+      "reversal": true,
+      "concrete": true,
+      "question": false,
+      "grounded": true,
+      "compliant": false,
+      "words": 29,
+      "platitude": false
+    }
+  ]
+}

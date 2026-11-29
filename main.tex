@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+
+% --- Geometry & Margins ---
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\singlespacing
+
+% --- Titlesec for compact section headers ---
+\usepackage[compact]{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\bfseries}{\thesubsection}{0.5em}{}
+
+% --- Math & Symbols ---
+\usepackage{amsmath,amssymb,amsfonts}
+
+% --- Graphics, Colors & TikZ ---
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{float} % <-- Bổ sung gói float để dùng [H] cố định vị trí hình vẽ
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+
+\tikzstyle{box} = [rectangle, draw=blue!70, fill=blue!5, rounded corners, thick, align=center, minimum width=2cm, minimum height=0.8cm, font=\small]
+\tikzstyle{process} = [rectangle, draw=green!70, fill=green!5, rounded corners, thick, align=center, minimum width=2cm, minimum height=0.8cm, font=\small]
+\tikzstyle{db} = [cylinder, cylinder uses custom fill, cylinder end fill=orange!20, cylinder body fill=orange!10, draw=orange!80, shape border rotate=90, aspect=0.25, thick, align=center, font=\small, minimum width=1.6cm, minimum height=0.9cm]
+\tikzstyle{arrow} = [-Stealth, thick, draw=gray!80]
+
+% --- Listings (Code Highlighting) ---
+\usepackage{listings}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.96,0.96,0.96}
+
+\lstdefinestyle{pythonstyle}{
+    backgroundcolor=\color{backcolour},    
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                   
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+\lstset{style=pythonstyle}
+
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\begin{document}
+
+\begin{center}
+    \vspace*{-0.5in}
+    {\large \textbf{TOKYO INTERNATIONAL UNIVERSITY}}\\[0.3cm]
+    
+    {\large \textbf{COURSE: CREATIVE THINKING FOR AI \& IoT INNOVATIONS}}\\[0.2cm]
+    \rule{\textwidth}{0.5pt}\\[0.3cm]
+    
+    {\LARGE \bfseries PROJECT PROPOSAL: SMARTWATCH-INTEGRATED COGNITIVE COMPANION}\\[0.2cm]
+    {\large Reverse Thinking Generation for Everyday Human Cognitive Growth}\\[0.4cm]
+    
+    \textbf{Authors:} 
+    Nguyen Duc Thanh Vinh (23229582) -- 
+    Nguyen The Hung (23229586) -- 
+    Le Huu Khanh Doan (23229022)\\
+    \textbf{Instructor:} Prof. Parag Kulkarni\\
+    \textbf{Date:} October 12, 2026\\
+    \rule{\textwidth}{0.5pt}
+\end{center}
+\vspace{0.2in}
+
+\section*{1. Creativity Approach, Algorithm, and Philosophy Selection}
+To enhance AI and IoT wearable ecosystems, we integrate the philosophy of \textbf{Transformational Creativity} (Boden, 2004) alongside \textbf{Lateral/Reverse Thinking} (De Bono, 1970). Rather than assisting users through conventional linear optimization (e.g., standard productivity timers or simple reminders), our application introduces cognitive inversion. When the system detects mental fixation or fatigue, it deliberately disrupts the user's linear mental loops by injecting paradoxical, inverse viewpoints, transforming standard physiological monitoring into an active engine for personal cognitive growth.
+
+\section*{2. Selection of Existing AI and ML Algorithms}
+The core baseline computational model relies on \textbf{Anomaly Detection via Statistical Standard Scores and Moving Z-Scores} combined with an \textbf{On-Device Lightweight Large Language Model (LLM)}. Specifically, time-series biometric telemetry streams (heart rate $H_t$, galvanic skin response, and activity levels) captured from smartwatch sensors are evaluated continuously against dynamic historical baselines using standard deviation metrics to quantify real-time psychological stress and mental fatigue.
+
+\section*{3. Application of Creativity Approach to the Algorithm}
+We combine the analytical rigidity of anomaly detection algorithms with the fluid philosophy of Reverse Thinking. Instead of treating high-stress anomalies or extended focus periods as mere triggers for generic ``take a break" notifications, the algorithm maps biometric arousal spikes directly into a \textit{Cognitive Deviation Score}. When this score breaches adaptive thresholds, the system leverages computational creativity to dynamically synthesize inversion prompts—forcing the human brain to look at problems from the exact opposite angle and thereby break cognitive fixation.
+
+\section*{4. Literature Survey and Reference Papers}
+To firmly anchor our methodology, we review foundational literature across cognitive science and wearable computing:
+\begin{itemize}
+    \item \textbf{De Bono, E. (1970):} \textit{Lateral Thinking: Creativity Step by Step} – Establishing the principles of disrupting rigid cognitive frameworks through restructuring and inversion.
+    \item \textbf{Boden, M. A. (2004):} \textit{The Creative Mind: Myths and Mechanisms} – Defining transformational creativity as altering core conceptual spaces rather than merely exploring them.
+    \item \textbf{Sweller, J. (1988):} \textit{Cognitive Load During Problem Solving: Effects on Learning} – Providing the theoretical boundaries for managing working memory limits and avoiding mental burnout in complex tasks.
+\end{itemize}
+
+\section*{5. Study of Research Papers and Possible Approaches}
+Analyzing these foundational works reveals that current AI-driven IoT applications focus heavily on passive health tracking (e.g., step counts, sleep tracking, or stress warnings) without addressing active mental problem-solving blocks. Literature indicates that external conceptual interruptions utilizing paradoxes or inverted problem formulations can significantly boost creative output and mental agility. Our approach bridges wearable telemetry with psychological intervention frameworks, moving from passive sensing to active cognitive co-pilot systems.
+
+\section*{6. Proposed Enhancements in Existing Approaches}
+We propose a novel enhancement: a closed-loop \textbf{Biometric-to-Inversion Pipeline}. Traditional smartwatches only report stress states retrospectively via dashboards. Our approach introduces an on-device lightweight evaluation engine that continuously computes a real-time \textit{Cognitive Deviation Score}. Upon crossing the threshold, it triggers a local generative model to formulate context-aware ``Reverse Thinking" prompts displayed directly on the smartwatch wrist interface, ensuring zero latency and absolute user privacy.
+
+\section*{7. Advantages of the Proposed Approach}
+The proposed system yields several critical advantages:
+\begin{itemize}
+    \item \textbf{Proactive Cognitive Breakthroughs:} Breaks mental loops and decision fatigue instantly before severe burnout occurs.
+    \item \textbf{Absolute Privacy via Edge Computing:} All biometric data and generated prompts are processed entirely on local hardware (smartwatch/paired local device), eliminating cloud data exposure.
+    \item \textbf{Seamless Integration:} Operates quietly in the background without requiring active user input or disrupting workflow.
+    \item \textbf{Habit Formation:} Cultivates lifelong mental flexibility and metacognitive reflection through micro-interventions.
+\end{itemize}
+
+\section*{8. Desired Algorithm Enhancement, Literature Review, and Modeling}
+Our modeling aligns wearable time-series sensor inputs with psychological stress theories (Csikszentmihalyi's Flow Theory and Sweller's Cognitive Load Theory). The literature review justifies our architectural shift from reactive fitness tracking to cognitive enhancement. By treating human heart-rate variance as a proxy for cognitive fixation, we model mental stagnation mathematically to trigger creative algorithmic prompts at the optimal psychological window.
+
+\section*{9. Schematic Diagram, Mathematical Model, Algorithm, and Pseudo-Code}
+
+\subsection*{A. Schematic Diagram}
+\begin{figure}[H] % <-- Sử dụng [H] để cố định hình vẽ dính liền tại chỗ
+\centering
+\resizebox{0.95\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.7cm and 0.9cm,
+    font=\sffamily\small,
+    box/.style={rectangle, draw=blue!80, fill=blue!5, rounded corners=4pt, thick, align=center, inner sep=6pt, minimum height=1cm},
+    proc/.style={rectangle, draw=green!70!black, fill=green!5, rounded corners=4pt, thick, align=center, inner sep=6pt, minimum height=1cm},
+    db/.style={cylinder, cylinder end fill=orange!20, cylinder body fill=orange!10, draw=orange!80!black, shape border rotate=90, aspect=0.25, thick, align=center, inner sep=4pt, minimum height=1.1cm, minimum width=1.8cm},
+    arr/.style={-Stealth, thick, draw=gray!70}
+]
+    % --- Dòng 1: Luồng xử lý cảm biến ---
+    \node[box] (sensor) {Smartwatch\\Telemetry ($H_t$)};
+    \node[proc, right=of sensor] (calc) {Deviation Score\\Engine $D(t)$};
+    \node[proc, right=of calc] (thresh) {Threshold\\Evaluation};
+    \node[proc, right=1.6cm of thresh] (gen) {Local AI\\Prompt Gen};
+
+    % --- Dòng 2: Phản hồi và hiển thị ---
+    \node[db, below=1.3cm of gen] (history) {User Baseline\\Store};
+    \node[proc, left=1.3cm of history] (inversion) {Reverse Thinking\\Inversion Logic};
+    \node[box, left=1.2cm of inversion] (display) {Wrist Display\\Intervention ($p$)};
+
+    % --- Đường nối mũi tên ---
+    \draw[arr] (sensor) -- (calc);
+    \draw[arr] (calc) -- (thresh);
+    \draw[arr] (thresh) -- node[above, font=\tiny\bfseries, text=black!80] {Trigger} (gen);
+    \draw[arr] (calc) -- (history);
+    \draw[arr] (gen) -- (history);
+    \draw[arr] (gen) -- (inversion);
+    \draw[arr] (inversion) -- (display);
+\end{tikzpicture}%
+}
+\caption{System Architecture Diagram for Smartwatch-Integrated Cognitive Companion.}
+\end{figure}
+
+\subsection*{B. Mathematical Model}
+\begin{enumerate}
+    \item \textbf{Cognitive Deviation Score Metric:}
+    \begin{equation}
+        D(t) = \frac{|H_t - \bar{H}|}{\sigma_H}
+    \end{equation}
+    where $H_t$ represents the real-time heart rate or stress metric, $\bar{H}$ is the daily baseline average, and $\sigma_H$ is historical variance.
+    
+    \item \textbf{Trigger Activation Condition:}
+    \begin{equation}
+        \text{Trigger}(t) = \begin{cases} 
+        1, & \text{if } D(t) \ge \tau \text{ and } \Delta t_{\text{cooldown}} > T_c \\ 
+        0, & \text{otherwise} 
+        \end{cases}
+    \end{equation}
+\end{enumerate}
+
+\subsection*{C. Algorithm \& Pseudo-Code}
+\begin{lstlisting}[language=Python, caption={Real-Time Biometric Monitoring \& Reverse Prompt Generation Engine}]
+async def evaluate_cognitive_state(user_id: int, current_hr: float) -> Optional[str]:
+    # Step 1: Retrieve baseline stability metrics
+    baseline_mean, baseline_std = get_user_baseline(user_id)
+    
+    # Step 2: Compute real-time Cognitive Deviation Score D(t)
+    deviation_score = abs(current_hr - baseline_mean) / (baseline_std + 1e-5)
+    
+    # Step 3: Evaluate trigger conditions & cooldown limits
+    if deviation_score >= THRESHOLD_LIMIT and check_cooldown(user_id):
+        # Step 4: Generate localized Reverse Thinking prompt
+        context_data = fetch_recent_problem_context(user_id)
+        prompt = generate_inversion_prompt(context_data, deviation_score)
+        
+        # Step 5: Push intervention to smartwatch interface
+        await push_to_smartwatch_display(user_id, prompt)
+        update_cooldown_timer(user_id)
+        return prompt
+        
+    return None
+\end{lstlisting}
+
+\section*{10. Concluding Remarks}
+This project proposal successfully marries wearable IoT biometric telemetry with foundational creativity philosophy (Reverse Thinking). By transforming passive physiological signals into active, privacy-preserving cognitive interventions, the proposed Smartwatch-Integrated Cognitive Companion paves a novel path for human-AI collaboration, effectively alleviating mental fatigue and fostering continuous personal cognitive growth.
+
+\section*{11. Implementation Plan, Baselines, and Evaluation Approach}
+\textbf{Implementation Schedule (4-Week Plan):}
+\begin{itemize}
+    \item \textbf{Weeks 1–2:} Develop smartwatch simulator scripts, configure baseline biometric variance calculation algorithms, and establish local LLM text generation pipelines.
+    \item \textbf{Week 3:} Integrate the real-time threshold trigger engine with local notification dispatchers and design the smartwatch UI interface.
+    \item \textbf{Week 4:} Conduct pilot usability testing, refine prompt generation templates for cognitive inversion, and evaluate system latency and reliability.
+\end{itemize}
+
+\vspace{0.2cm}
+\noindent \textbf{Baseline Selection:} The proposed system is benchmarked against two standard baselines: (1) Standard passive wearable trackers providing only basic heart-rate warning alerts, and (2) Conventional random productivity timer apps without biometric or inversion integration.
+
+\vspace{0.2cm}
+\noindent \textbf{Evaluation Approach:} Qualitative evaluation focuses on user feedback regarding mental clarity improvement and prompt relevance. Quantitative evaluation tracks response latency, false-positive trigger rates, and the frequency of successful cognitive state resets among test participants.
+
+\end{document}

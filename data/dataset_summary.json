@@ -1,0 +1,13 @@
+{
+  "samples": 27779,
+  "users": 10,
+  "sessions": 40,
+  "hours": 38.53,
+  "episodes": 106,
+  "episodes_per_session": 2.65,
+  "mean_episode_min": 5.05,
+  "mean_hr": 75.3,
+  "mean_hrv": 41.1,
+  "mean_gsr": 6.92,
+  "artifacts": 104
+}
